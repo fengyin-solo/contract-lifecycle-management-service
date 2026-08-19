@@ -19,10 +19,10 @@ func (s *Server) registerMilestoneRoutes(mux *http.ServeMux) {
 
 type createMilestoneRequest struct {
 	ContractID string `json:"contract_id"`
-	Title string `json:"title"`
-	DueDate string `json:"due_date"`
-	Amount int64 `json:"amount"`
-	Status string `json:"status"`
+	Title      string `json:"title"`
+	DueDate    string `json:"due_date"`
+	Amount     int64  `json:"amount"`
+	Status     string `json:"status"`
 }
 
 func (s *Server) createMilestone(w http.ResponseWriter, r *http.Request) {
@@ -33,10 +33,10 @@ func (s *Server) createMilestone(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.CreateMilestone(model.Milestone{
 		ContractID: req.ContractID,
-		Title: req.Title,
-		DueDate: req.DueDate,
-		Amount: req.Amount,
-		Status: req.Status,
+		Title:      req.Title,
+		DueDate:    req.DueDate,
+		Amount:     req.Amount,
+		Status:     req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -49,7 +49,7 @@ func (s *Server) listMilestones(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
 	filter := model.MilestoneFilter{
 		ContractID: r.URL.Query().Get("contract_id"),
-		Status: r.URL.Query().Get("status"),
+		Status:     r.URL.Query().Get("status"),
 	}
 	items, total, err := s.svc.ListMilestones(filter, pp.Page, pp.Size)
 	if err != nil {
@@ -73,10 +73,10 @@ func (s *Server) getMilestone(w http.ResponseWriter, r *http.Request) {
 
 type updateMilestoneRequest struct {
 	ContractID string `json:"contract_id"`
-	Title string `json:"title"`
-	DueDate string `json:"due_date"`
-	Amount int64 `json:"amount"`
-	Status string `json:"status"`
+	Title      string `json:"title"`
+	DueDate    string `json:"due_date"`
+	Amount     int64  `json:"amount"`
+	Status     string `json:"status"`
 }
 
 func (s *Server) updateMilestone(w http.ResponseWriter, r *http.Request) {
@@ -87,10 +87,10 @@ func (s *Server) updateMilestone(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.UpdateMilestone(r.PathValue("id"), model.Milestone{
 		ContractID: req.ContractID,
-		Title: req.Title,
-		DueDate: req.DueDate,
-		Amount: req.Amount,
-		Status: req.Status,
+		Title:      req.Title,
+		DueDate:    req.DueDate,
+		Amount:     req.Amount,
+		Status:     req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
