@@ -1,13 +1,17 @@
 package scenario001
 
-type Exporter struct{ queue []*Draft }
+// Exporter holds the frozen snapshots captured at submit time.
+// Queueing snapshots (not draft references) keeps the export stable against
+// later caller mutations to Party and other fields.
+type Exporter struct{ snaps []Snapshot }
 
-func NewExporter() *Exporter             { return &Exporter{} }
-func (e *Exporter) Queue(items []*Draft) { e.queue = items }
+func NewExporter() *Exporter { return &Exporter{} }
+func (e *Exporter) Queue(snaps []Snapshot) {
+	e.snaps = make([]Snapshot, len(snaps))
+	copy(e.snaps, snaps)
+}
 func (e *Exporter) Flush() []Snapshot {
-	out := make([]Snapshot, 0, len(e.queue))
-	for _, d := range e.queue {
-		out = append(out, snapshot(d))
-	}
+	out := make([]Snapshot, len(e.snaps))
+	copy(out, e.snaps)
 	return out
 }
