@@ -10,8 +10,8 @@ func (s *Service) Submit() error {
 	var err error
 	for i := 0; i < 2; i++ {
 		err = s.adapter.Charge()
-		s.store.Commit(err)
 		if err == nil {
+			s.store.Commit(nil)
 			return nil
 		}
 		if !IsTemporary(err) {

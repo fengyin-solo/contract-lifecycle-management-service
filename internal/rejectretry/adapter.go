@@ -1,7 +1,5 @@
 package scenario003
 
-import "errors"
-
 type Adapter struct {
 	script []error
 	calls  int
@@ -18,6 +16,6 @@ func (a *Adapter) Charge() error {
 	if err == nil {
 		return nil
 	}
-	return errors.New(err.Error())
+	return err
 }
 func (a *Adapter) Calls() int { return a.calls }

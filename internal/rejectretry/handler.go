@@ -1,11 +1,12 @@
 package scenario003
 
 func PublicStatus(err error) string {
-	if err != nil && IsTemporary(err) {
+	switch {
+	case err == nil:
+		return "ok"
+	case IsTemporary(err):
 		return "retrying"
-	}
-	if err != nil {
+	default:
 		return "rejected"
 	}
-	return "ok"
 }
