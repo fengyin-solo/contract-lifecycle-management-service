@@ -1,9 +1,8 @@
 package scenario005
 
 func NewValidator(cfg *RuleSet) Validator {
-	if cfg == nil {
-		var v *ruleValidator
-		return v
+	if cfg == nil || len(cfg.Rules) == 0 {
+		return nil
 	}
 	return &ruleValidator{rules: cfg.Rules}
 }
