@@ -8,7 +8,7 @@ import (
 
 func TestMemoryStore_Party(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Party{ID: "id1", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test",}
+	e := &model.Party{ID: "id1", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateParty(e); err != nil {
@@ -52,8 +52,8 @@ func TestMemoryStore_Party(t *testing.T) {
 }
 func TestMemoryStore_Party_Unique(t *testing.T) {
 	s := NewMemoryStore()
-	a := &model.Party{ID: "a", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test",}
-	b := &model.Party{ID: "b", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test",}
+	a := &model.Party{ID: "a", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test"}
+	b := &model.Party{ID: "b", Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test"}
 	if err := s.CreateParty(a); err != nil {
 		t.Fatalf("create a: %v", err)
 	}
@@ -63,7 +63,7 @@ func TestMemoryStore_Party_Unique(t *testing.T) {
 }
 func TestMemoryStore_Contract(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Contract{ID: "id1", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",}
+	e := &model.Contract{ID: "id1", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateContract(e); err != nil {
@@ -107,8 +107,8 @@ func TestMemoryStore_Contract(t *testing.T) {
 }
 func TestMemoryStore_Contract_Unique(t *testing.T) {
 	s := NewMemoryStore()
-	a := &model.Contract{ID: "a", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",}
-	b := &model.Contract{ID: "b", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",}
+	a := &model.Contract{ID: "a", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"}
+	b := &model.Contract{ID: "b", Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"}
 	if err := s.CreateContract(a); err != nil {
 		t.Fatalf("create a: %v", err)
 	}
@@ -118,7 +118,7 @@ func TestMemoryStore_Contract_Unique(t *testing.T) {
 }
 func TestMemoryStore_Attachment(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Attachment{ID: "id1", ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test",}
+	e := &model.Attachment{ID: "id1", ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateAttachment(e); err != nil {
@@ -162,7 +162,7 @@ func TestMemoryStore_Attachment(t *testing.T) {
 }
 func TestMemoryStore_Approval(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Approval{ID: "id1", ContractID: "test", Approver: "test", Comment: "test", Action: "approve",}
+	e := &model.Approval{ID: "id1", ContractID: "test", Approver: "test", Comment: "test", Action: "approve"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateApproval(e); err != nil {
@@ -206,7 +206,7 @@ func TestMemoryStore_Approval(t *testing.T) {
 }
 func TestMemoryStore_Milestone(t *testing.T) {
 	s := NewMemoryStore()
-	e := &model.Milestone{ID: "id1", ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending",}
+	e := &model.Milestone{ID: "id1", ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending"}
 
 	t.Run("CreateAndGet", func(t *testing.T) {
 		if err := s.CreateMilestone(e); err != nil {

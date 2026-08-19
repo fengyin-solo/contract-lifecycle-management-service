@@ -18,14 +18,14 @@ func (s *Server) registerContractRoutes(mux *http.ServeMux) {
 }
 
 type createContractRequest struct {
-	Code string `json:"code"`
-	Name string `json:"name"`
-	PartyAID string `json:"party_a_id"`
-	PartyBID string `json:"party_b_id"`
-	Amount int64 `json:"amount"`
+	Code      string `json:"code"`
+	Name      string `json:"name"`
+	PartyAID  string `json:"party_a_id"`
+	PartyBID  string `json:"party_b_id"`
+	Amount    int64  `json:"amount"`
 	StartDate string `json:"start_date"`
-	EndDate string `json:"end_date"`
-	Status string `json:"status"`
+	EndDate   string `json:"end_date"`
+	Status    string `json:"status"`
 }
 
 func (s *Server) createContract(w http.ResponseWriter, r *http.Request) {
@@ -35,14 +35,14 @@ func (s *Server) createContract(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreateContract(model.Contract{
-		Code: req.Code,
-		Name: req.Name,
-		PartyAID: req.PartyAID,
-		PartyBID: req.PartyBID,
-		Amount: req.Amount,
+		Code:      req.Code,
+		Name:      req.Name,
+		PartyAID:  req.PartyAID,
+		PartyBID:  req.PartyBID,
+		Amount:    req.Amount,
 		StartDate: req.StartDate,
-		EndDate: req.EndDate,
-		Status: req.Status,
+		EndDate:   req.EndDate,
+		Status:    req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -54,8 +54,8 @@ func (s *Server) createContract(w http.ResponseWriter, r *http.Request) {
 func (s *Server) listContracts(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
 	filter := model.ContractFilter{
-		Code: r.URL.Query().Get("code"),
-		Name: r.URL.Query().Get("name"),
+		Code:   r.URL.Query().Get("code"),
+		Name:   r.URL.Query().Get("name"),
 		Status: r.URL.Query().Get("status"),
 	}
 	items, total, err := s.svc.ListContracts(filter, pp.Page, pp.Size)
@@ -79,14 +79,14 @@ func (s *Server) getContract(w http.ResponseWriter, r *http.Request) {
 }
 
 type updateContractRequest struct {
-	Code string `json:"code"`
-	Name string `json:"name"`
-	PartyAID string `json:"party_a_id"`
-	PartyBID string `json:"party_b_id"`
-	Amount int64 `json:"amount"`
+	Code      string `json:"code"`
+	Name      string `json:"name"`
+	PartyAID  string `json:"party_a_id"`
+	PartyBID  string `json:"party_b_id"`
+	Amount    int64  `json:"amount"`
 	StartDate string `json:"start_date"`
-	EndDate string `json:"end_date"`
-	Status string `json:"status"`
+	EndDate   string `json:"end_date"`
+	Status    string `json:"status"`
 }
 
 func (s *Server) updateContract(w http.ResponseWriter, r *http.Request) {
@@ -96,14 +96,14 @@ func (s *Server) updateContract(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdateContract(r.PathValue("id"), model.Contract{
-		Code: req.Code,
-		Name: req.Name,
-		PartyAID: req.PartyAID,
-		PartyBID: req.PartyBID,
-		Amount: req.Amount,
+		Code:      req.Code,
+		Name:      req.Name,
+		PartyAID:  req.PartyAID,
+		PartyBID:  req.PartyBID,
+		Amount:    req.Amount,
 		StartDate: req.StartDate,
-		EndDate: req.EndDate,
-		Status: req.Status,
+		EndDate:   req.EndDate,
+		Status:    req.Status,
 	})
 	if err != nil {
 		writeServiceError(w, err)

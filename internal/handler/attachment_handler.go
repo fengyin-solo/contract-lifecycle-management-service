@@ -19,10 +19,10 @@ func (s *Server) registerAttachmentRoutes(mux *http.ServeMux) {
 
 type createAttachmentRequest struct {
 	ContractID string `json:"contract_id"`
-	Name string `json:"name"`
-	FileType string `json:"file_type"`
-	Size int64 `json:"size"`
-	URL string `json:"url"`
+	Name       string `json:"name"`
+	FileType   string `json:"file_type"`
+	Size       int64  `json:"size"`
+	URL        string `json:"url"`
 }
 
 func (s *Server) createAttachment(w http.ResponseWriter, r *http.Request) {
@@ -33,10 +33,10 @@ func (s *Server) createAttachment(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.CreateAttachment(model.Attachment{
 		ContractID: req.ContractID,
-		Name: req.Name,
-		FileType: req.FileType,
-		Size: req.Size,
-		URL: req.URL,
+		Name:       req.Name,
+		FileType:   req.FileType,
+		Size:       req.Size,
+		URL:        req.URL,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -72,10 +72,10 @@ func (s *Server) getAttachment(w http.ResponseWriter, r *http.Request) {
 
 type updateAttachmentRequest struct {
 	ContractID string `json:"contract_id"`
-	Name string `json:"name"`
-	FileType string `json:"file_type"`
-	Size int64 `json:"size"`
-	URL string `json:"url"`
+	Name       string `json:"name"`
+	FileType   string `json:"file_type"`
+	Size       int64  `json:"size"`
+	URL        string `json:"url"`
 }
 
 func (s *Server) updateAttachment(w http.ResponseWriter, r *http.Request) {
@@ -86,10 +86,10 @@ func (s *Server) updateAttachment(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.UpdateAttachment(r.PathValue("id"), model.Attachment{
 		ContractID: req.ContractID,
-		Name: req.Name,
-		FileType: req.FileType,
-		Size: req.Size,
-		URL: req.URL,
+		Name:       req.Name,
+		FileType:   req.FileType,
+		Size:       req.Size,
+		URL:        req.URL,
 	})
 	if err != nil {
 		writeServiceError(w, err)

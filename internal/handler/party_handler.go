@@ -18,11 +18,11 @@ func (s *Server) registerPartyRoutes(mux *http.ServeMux) {
 }
 
 type createPartyRequest struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
+	Name       string `json:"name"`
+	Type       string `json:"type"`
 	CreditCode string `json:"credit_code"`
-	Contact string `json:"contact"`
-	Phone string `json:"phone"`
+	Contact    string `json:"contact"`
+	Phone      string `json:"phone"`
 }
 
 func (s *Server) createParty(w http.ResponseWriter, r *http.Request) {
@@ -32,11 +32,11 @@ func (s *Server) createParty(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.CreateParty(model.Party{
-		Name: req.Name,
-		Type: req.Type,
+		Name:       req.Name,
+		Type:       req.Type,
 		CreditCode: req.CreditCode,
-		Contact: req.Contact,
-		Phone: req.Phone,
+		Contact:    req.Contact,
+		Phone:      req.Phone,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -72,11 +72,11 @@ func (s *Server) getParty(w http.ResponseWriter, r *http.Request) {
 }
 
 type updatePartyRequest struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
+	Name       string `json:"name"`
+	Type       string `json:"type"`
 	CreditCode string `json:"credit_code"`
-	Contact string `json:"contact"`
-	Phone string `json:"phone"`
+	Contact    string `json:"contact"`
+	Phone      string `json:"phone"`
 }
 
 func (s *Server) updateParty(w http.ResponseWriter, r *http.Request) {
@@ -86,11 +86,11 @@ func (s *Server) updateParty(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	e, err := s.svc.UpdateParty(r.PathValue("id"), model.Party{
-		Name: req.Name,
-		Type: req.Type,
+		Name:       req.Name,
+		Type:       req.Type,
 		CreditCode: req.CreditCode,
-		Contact: req.Contact,
-		Phone: req.Phone,
+		Contact:    req.Contact,
+		Phone:      req.Phone,
 	})
 	if err != nil {
 		writeServiceError(w, err)
