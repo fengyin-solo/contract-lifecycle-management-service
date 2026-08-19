@@ -14,4 +14,4 @@ func (p *Pool) Acquire() *Req {
 	}
 	return &Req{}
 }
-func (p *Pool) Release(r *Req) { p.one = r }
+func (p *Pool) Release(r *Req) { *r = Req{}; p.one = r }

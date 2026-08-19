@@ -8,9 +8,10 @@ type Service struct {
 func (s *Service) Handle(tenant, code string) string {
 	r := s.pool.Acquire()
 	Fill(r, tenant, code)
-	got := r.Tenant
+	snap := *r
+	got := snap.Tenant
 	s.pool.Release(r)
-	s.log.Later(r)
+	s.log.Later(snap)
 	return got
 }
 func (s *Service) LastLog() string { return s.log.Last() }
