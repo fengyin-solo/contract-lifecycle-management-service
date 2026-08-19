@@ -19,7 +19,6 @@ func (s *Service) Start(id string) {
 func (s *Service) RetrySuccess(id string) {
 	t := Task{ID: id, Status: "succeeded", Version: 2}
 	s.effects.Send(id)
-	s.effects.Send(id)
 	s.store.Save(t)
 	s.cache.Write(t)
 }
