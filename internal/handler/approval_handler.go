@@ -19,9 +19,9 @@ func (s *Server) registerApprovalRoutes(mux *http.ServeMux) {
 
 type createApprovalRequest struct {
 	ContractID string `json:"contract_id"`
-	Approver string `json:"approver"`
-	Comment string `json:"comment"`
-	Action string `json:"action"`
+	Approver   string `json:"approver"`
+	Comment    string `json:"comment"`
+	Action     string `json:"action"`
 }
 
 func (s *Server) createApproval(w http.ResponseWriter, r *http.Request) {
@@ -32,9 +32,9 @@ func (s *Server) createApproval(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.CreateApproval(model.Approval{
 		ContractID: req.ContractID,
-		Approver: req.Approver,
-		Comment: req.Comment,
-		Action: req.Action,
+		Approver:   req.Approver,
+		Comment:    req.Comment,
+		Action:     req.Action,
 	})
 	if err != nil {
 		writeServiceError(w, err)
@@ -70,9 +70,9 @@ func (s *Server) getApproval(w http.ResponseWriter, r *http.Request) {
 
 type updateApprovalRequest struct {
 	ContractID string `json:"contract_id"`
-	Approver string `json:"approver"`
-	Comment string `json:"comment"`
-	Action string `json:"action"`
+	Approver   string `json:"approver"`
+	Comment    string `json:"comment"`
+	Action     string `json:"action"`
 }
 
 func (s *Server) updateApproval(w http.ResponseWriter, r *http.Request) {
@@ -83,9 +83,9 @@ func (s *Server) updateApproval(w http.ResponseWriter, r *http.Request) {
 	}
 	e, err := s.svc.UpdateApproval(r.PathValue("id"), model.Approval{
 		ContractID: req.ContractID,
-		Approver: req.Approver,
-		Comment: req.Comment,
-		Action: req.Action,
+		Approver:   req.Approver,
+		Comment:    req.Comment,
+		Action:     req.Action,
 	})
 	if err != nil {
 		writeServiceError(w, err)
