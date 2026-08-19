@@ -17,7 +17,7 @@ func newTestService() *Service {
 
 func TestService_Party(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateParty(model.Party{Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test",})
+	created, err := s.CreateParty(model.Party{Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -31,7 +31,7 @@ func TestService_Party(t *testing.T) {
 	if err != nil || total != 1 || len(items) != 1 {
 		t.Fatalf("list: items=%d total=%d err=%v", len(items), total, err)
 	}
-	updated, err := s.UpdateParty(created.ID, model.Party{Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test",})
+	updated, err := s.UpdateParty(created.ID, model.Party{Name: "test", Type: "individual", CreditCode: "test", Contact: "test", Phone: "test"})
 	if err != nil {
 		t.Fatalf("update: %v", err)
 	}
@@ -45,7 +45,7 @@ func TestService_Party(t *testing.T) {
 }
 func TestService_Contract(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateContract(model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",})
+	created, err := s.CreateContract(model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -59,7 +59,7 @@ func TestService_Contract(t *testing.T) {
 	if err != nil || total != 1 || len(items) != 1 {
 		t.Fatalf("list: items=%d total=%d err=%v", len(items), total, err)
 	}
-	updated, err := s.UpdateContract(created.ID, model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",})
+	updated, err := s.UpdateContract(created.ID, model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"})
 	if err != nil {
 		t.Fatalf("update: %v", err)
 	}
@@ -73,7 +73,7 @@ func TestService_Contract(t *testing.T) {
 }
 func TestService_Contract_Transition(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateContract(model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft",})
+	created, err := s.CreateContract(model.Contract{Code: "test", Name: "test", PartyAID: "test", PartyBID: "test", Amount: 1000, StartDate: "test", EndDate: "test", Status: "draft"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -90,7 +90,7 @@ func TestService_Contract_Transition(t *testing.T) {
 }
 func TestService_Attachment(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateAttachment(model.Attachment{ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test",})
+	created, err := s.CreateAttachment(model.Attachment{ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -104,7 +104,7 @@ func TestService_Attachment(t *testing.T) {
 	if err != nil || total != 1 || len(items) != 1 {
 		t.Fatalf("list: items=%d total=%d err=%v", len(items), total, err)
 	}
-	updated, err := s.UpdateAttachment(created.ID, model.Attachment{ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test",})
+	updated, err := s.UpdateAttachment(created.ID, model.Attachment{ContractID: "test", Name: "test", FileType: "pdf", Size: 1000, URL: "test"})
 	if err != nil {
 		t.Fatalf("update: %v", err)
 	}
@@ -118,7 +118,7 @@ func TestService_Attachment(t *testing.T) {
 }
 func TestService_Approval(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateApproval(model.Approval{ContractID: "test", Approver: "test", Comment: "test", Action: "approve",})
+	created, err := s.CreateApproval(model.Approval{ContractID: "test", Approver: "test", Comment: "test", Action: "approve"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -132,7 +132,7 @@ func TestService_Approval(t *testing.T) {
 	if err != nil || total != 1 || len(items) != 1 {
 		t.Fatalf("list: items=%d total=%d err=%v", len(items), total, err)
 	}
-	updated, err := s.UpdateApproval(created.ID, model.Approval{ContractID: "test", Approver: "test", Comment: "test", Action: "approve",})
+	updated, err := s.UpdateApproval(created.ID, model.Approval{ContractID: "test", Approver: "test", Comment: "test", Action: "approve"})
 	if err != nil {
 		t.Fatalf("update: %v", err)
 	}
@@ -146,7 +146,7 @@ func TestService_Approval(t *testing.T) {
 }
 func TestService_Milestone(t *testing.T) {
 	s := newTestService()
-	created, err := s.CreateMilestone(model.Milestone{ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending",})
+	created, err := s.CreateMilestone(model.Milestone{ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending"})
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -160,7 +160,7 @@ func TestService_Milestone(t *testing.T) {
 	if err != nil || total != 1 || len(items) != 1 {
 		t.Fatalf("list: items=%d total=%d err=%v", len(items), total, err)
 	}
-	updated, err := s.UpdateMilestone(created.ID, model.Milestone{ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending",})
+	updated, err := s.UpdateMilestone(created.ID, model.Milestone{ContractID: "test", Title: "test", DueDate: "test", Amount: 1000, Status: "pending"})
 	if err != nil {
 		t.Fatalf("update: %v", err)
 	}
