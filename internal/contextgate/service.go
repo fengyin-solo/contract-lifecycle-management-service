@@ -13,6 +13,9 @@ func NewService() *Service {
 	return &Service{store: NewStore(), worker: NewWorker(c), client: c}
 }
 func (s *Service) Process(ctx context.Context, req Request) (Response, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
 	s.store.Start(ctx)
 	used := s.store.Context(ctx)
 	if err := s.worker.Run(used, req); err != nil {

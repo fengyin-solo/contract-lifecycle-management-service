@@ -10,17 +10,7 @@ type Response struct {
 	Code  string
 	Calls int
 }
-type ctxBox struct{ ctx context.Context }
+type ctxBox struct{}
 
-func (b *ctxBox) remember(ctx context.Context) {
-	if b.ctx != nil {
-		return
-	}
-	b.ctx = ctx
-}
-func (b *ctxBox) current(context.Context) context.Context {
-	if b.ctx != nil {
-		return b.ctx
-	}
-	return context.Background()
-}
+func (b *ctxBox) remember(context.Context)                    {}
+func (b *ctxBox) current(ctx context.Context) context.Context { return ctx }
