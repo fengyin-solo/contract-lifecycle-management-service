@@ -2,8 +2,9 @@ package scenario008
 
 func Generate(c *Cache, id string) error {
 	s, err := Build(id)
-	if s != nil {
-		c.Put(s)
+	if err != nil {
+		return err
 	}
-	return err
+	c.Put(s)
+	return nil
 }
