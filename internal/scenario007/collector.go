@@ -12,6 +12,9 @@ func Collect(ch <-chan string) (int, error) {
 		select {
 		case _, ok := <-ch:
 			if !ok {
+				if n == 0 {
+					return 0, errors.New("empty batch")
+				}
 				return n, nil
 			}
 			n++
